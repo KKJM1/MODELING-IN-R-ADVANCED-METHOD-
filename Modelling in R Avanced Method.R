@@ -292,9 +292,9 @@ all_in_0_1
 all1_in_0_1 <- all(a_P_tunnels_strB >= 0 & a_P_tunnels_strB <= 1)
 all1_in_0_1
 if (all_in_0_1) {
-  print("Tous les éléments sont compris entre 0 et 1.")
+  print("All elements are between 0 and 1")
 } else {
-  print("Certains éléments ne sont pas compris entre 0 et 1.")
+  print("some elements are not between 0 and 1")
 }
 
 ##---------------Create transition dynamics arrays --------------------------------
@@ -508,7 +508,6 @@ for (i in 1:n_str) { # i <- 1
   a_Y_u_str <- a_A_tunnels_str * a_R_u_str 
   ###* Expected QALYs and costs per cycle
   ##* Vector of QALYs and costs
-  #margin = 3 n'est généralement pas utilisé dans les matrices 2D standard. Il devient pertinent #lorsqu'il s'agit de tableaux 3D ou de tableaux de plus grande dimension par exple array(1:24, dim = c(2, 3, 4). Si notre tableau est plus petit nous allons utiliser margin = 2
   v_qaly_str <- apply(a_Y_u_str, 3, sum) # sum the proportion of the cohort across transitions 
   v_cost_str <- apply(a_Y_c_str, 3, sum) # sum the proportion of the cohort across transitions
   ##* Discounted total expected QALYs and Costs per strategy and apply within-cycle correction if applicable
